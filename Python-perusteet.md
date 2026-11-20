@@ -37,3 +37,50 @@ public class Main {
     }
 }
 ```
+
+---
+
+## 2. Muuttujat ja tietotyypit
+
+```python
+nimi = "Aino"        # str   – merkkijono
+ika = 17             # int   – kokonaisluku
+pituus = 1.68        # float – liukuluku (desimaaliluku)
+opiskelija = True    # bool  – totuusarvo (True / False)
+tyhja = None         # None  – "ei arvoa"
+```
+
+Tyypin voi tarkistaa: `type(ika)` → `<class 'int'>`
+
+**Tyyppimuunnokset:**
+
+```python
+int("42")       # 42
+float("3.5")    # 3.5
+str(42)         # "42"
+int(3.99)       # 3  (katkaisee, ei pyöristä!)
+round(3.5)      # 4
+```
+
+⚠️ **Sudenkuoppa:** `round()` pyöristää tasan puolivälissä olevat luvut _lähimpään parilliseen_: `round(2.5)` → `2`, `round(3.5)` → `4`.
+
+☕ **Java-silta: staattinen tyypitys.** Pythonissa muuttujan tyyppi päätellään arvosta, ja saman muuttujan arvon tyyppi voi vaihtua. Javassa tyyppi **kirjoitetaan näkyviin** eikä se voi muuttua:
+
+```java
+String nimi = "Aino";
+int ika = 17;
+double pituus = 1.68;
+boolean opiskelija = true;   // huom. pieni alkukirjain
+String tyhja = null;         // Pythonin None ≈ Javan null
+```
+Javassa pienellä kirjoitetut tyypit ovat _primitiivejä_, kun taas isolla alkukirjaimella olevat tyypit ovat _luokkia_. Esim:
+
+```java
+public final class Integer
+    extends Number
+    implements Comparable<Integer>
+```
+
+✅ **Hyvä tapa:** Älä vaihda muuttujan tyyppiä kesken ohjelman (esim. `luku = "5"` ja myöhemmin `luku = 5`). Python sallii sen, mutta se tekee koodista sekavaa – ja Java ei salli sitä lainkaan.
+
+---
