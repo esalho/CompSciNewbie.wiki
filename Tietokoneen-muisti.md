@@ -42,3 +42,5 @@ Välimuisti on jaettu tasoihin:
 
 Välimuisti ei hae yksittäisiä tavuja vaan **välimuistirivejä** (yleensä 64 tavua kerrallaan). Tämä toimii, koska ohjelmat käyttävät usein samaa dataa uudelleen (_ajallinen paikallisuus, Temporal Locality_) ja vierekkäistä dataa peräkkäin (_tilallinen paikallisuus, Spatial Locality_), esimerkiksi taulukon alkioita järjestyksessä.
 Välimuistia hallitsee prosessori itse. Käyttäjä tai käyttöjärjestelmä ei päätä, mitä sinne laitetaan.
+
+![CPU:n tietoja](https://github.com/esalho/CompSciNewbie/blob/15a855c63d59adc6145dd3759774e44166ea6ee8/img/cpu-info.png)
