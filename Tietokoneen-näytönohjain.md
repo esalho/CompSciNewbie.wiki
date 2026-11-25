@@ -1,5 +1,7 @@
 # Eli miten näytönohjain toimii?
 
+**Tämä sivu on hieman kesken!**
+
 Tämä sivu on jatkoa tietokoneen prosessoria ja muistia käsitteleville materiaaleille. Pyrin selventämään miten näytönohjain toimii, miten se eroaa prosessorista, kuinka näytönohjain piirtää kuvia ruudulle ja vähän myös sitä, miksi tekoälyä ajetaan nimenomaan näytönohjaimilla. Tässä tullaan sivuamaan sellaista matematiikkaa, jota ei opeteta peruskoulussa joten ei kannatta pelästyä tai ajatella, että se pitäisi osata, jotta voi ymmärtää tietokoneen toimintaa.
 
 ## 1. Mihin näytönohjain kuuluu tietokoneessa?
