@@ -77,7 +77,7 @@ String tyhja = null;         // Pythonin None ≈ Javan null
 
 ✅ **Hyvä tapa:** Älä vaihda muuttujan tyyppiä kesken ohjelman (esim. `luku = "5"` ja myöhemmin `luku = 5`). Python sallii sen, mutta se tekee koodista sekavaa – ja Java ei salli sitä lainkaan.
 
-## ☕🥸 Javan tietotyypit: primitiivit ja oliot
+### ☕🥸 Javan tietotyypit: primitiivit ja oliot
 
 Seuraava osio on puhtaasti syventävä ja tarkoitettu heille, jotka ovat kiinnostuneita oppimaan olio-ohjelmointia Javalla. Osion lukeminen ei ole siis välttämätöntä, mutta väittäisin, että on hyvä ymmärtää, että tietotyypeillä voi olla suuriakin eroja siinä miten ne ovat muistissa, miten niitä voidaan käsitellä sekä mitä erilaisia metodeja niihin voidaan kohdistaa.
 
@@ -92,7 +92,7 @@ Javassa tyyppejä on kahta lajia:
 | Onko metodeja? | ei | on: `nimi.length()`, `lista.size()` |
 | Vertailu | `==` | `.equals()` |
 
-### Primitiivityypit ja niiden kääreluokat
+#### Primitiivityypit ja niiden kääreluokat
 
 Primitiivityyppejä on kahdeksan, ja jokaisella on vastaava **kääreluokka** (wrapper class):
 
@@ -108,7 +108,7 @@ Primitiivityyppejä on kahdeksan, ja jokaisella on vastaava **kääreluokka** (w
 
 `String` ei ole primitiivi, vaikka sitä käytetään yhtä usein. Se on luokka.
 
-### Miten ne ovat muistissa?
+#### Miten ne ovat muistissa?
 
 ```java
 int ika = 17;
@@ -129,7 +129,7 @@ String nimi = "Aino";
 
 Metodien paikalliset muuttujat ovat **pinossa** (stack), ja ne häviävät, kun metodi päättyy. Oliot ovat **keossa** (heap). Java poistaa ne automaattisesti (*roskienkeruu*, garbage collection), kun mikään viittaus ei enää osoita niihin.
 
-### Miten tämä näkyy koodia kirjoittaessa?
+#### Miten tämä näkyy koodia kirjoittaessa?
 
 **1. Vertailu: `==` vertaa sitä, mitä muuttujassa on**
 
