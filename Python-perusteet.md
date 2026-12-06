@@ -9,6 +9,7 @@ Merkki | Tarkoitus
 ☕ Java-silta | Miten sama asia tehdään Javassa. Hyödyllistä, jos jatkat olio-ohjelmointiin Javalla.
 ⚠️ Sudenkuoppa | Yleinen virhe, johon moni aloittelija kompastuu.
 ✅ Hyvä tapa | Käytäntö, joka tekee koodista luettavampaa ja turvallisempaa.
+🥸 Extra | Valikoituja selvennyksiä, hyvä tietää jne.
 
 ## 1. Ohjelman perusrakenne
 
@@ -73,15 +74,137 @@ double pituus = 1.68;
 boolean opiskelija = true;   // huom. pieni alkukirjain
 String tyhja = null;         // Pythonin None ≈ Javan null
 ```
-Javassa pienellä kirjoitetut tyypit ovat _primitiivejä_, kun taas isolla alkukirjaimella olevat tyypit ovat _luokkia_. Esim:
-
-```java
-public final class Integer
-    extends Number
-    implements Comparable<Integer>
-```
 
 ✅ **Hyvä tapa:** Älä vaihda muuttujan tyyppiä kesken ohjelman (esim. `luku = "5"` ja myöhemmin `luku = 5`). Python sallii sen, mutta se tekee koodista sekavaa – ja Java ei salli sitä lainkaan.
+
+## ☕🥸 Javan tietotyypit: primitiivit ja oliot
+
+Seuraava osio on puhtaasti syventävä ja tarkoitettu heille, jotka ovat kiinnostuneita oppimaan olio-ohjelmointia Javalla. Osion lukeminen ei ole siis välttämätöntä, mutta väittäisin, että on hyvä ymmärtää, että tietotyypeillä voi olla suuriakin eroja siinä miten ne ovat muistissa, miten niitä voidaan käsitellä sekä mitä erilaisia metodeja niihin voidaan kohdistaa.
+
+Javassa tyyppejä on kahta lajia:
+
+| | Primitiivityypit | Viittaustyypit (luokat) |
+|---|---|---|
+| Esimerkkejä | `int`, `double`, `boolean`, `char` | `String`, `Integer`, `ArrayList`, omat luokat |
+| Kirjoitusasu | pieni alkukirjain | Iso alkukirjain |
+| Muuttujassa on | itse arvo | **viittaus** olioon (osoite muistissa) |
+| Voiko olla `null`? | ei | voi |
+| Onko metodeja? | ei | on: `nimi.length()`, `lista.size()` |
+| Vertailu | `==` | `.equals()` |
+
+### Primitiivityypit ja niiden kääreluokat
+
+Primitiivityyppejä on kahdeksan, ja jokaisella on vastaava **kääreluokka** (wrapper class):
+
+| Primitiivi | Kääreluokka | Mihin |
+|---|---|---|
+| `int` | `Integer` | kokonaisluvut (yleisin) |
+| `long` | `Long` | isot kokonaisluvut |
+| `double` | `Double` | desimaaliluvut (yleisin) |
+| `float` | `Float` | desimaaliluvut, pienempi tarkkuus |
+| `boolean` | `Boolean` | `true` / `false` |
+| `char` | `Character` | yksi merkki: `'a'` (heittomerkit!) |
+| `byte`, `short` | `Byte`, `Short` | pienet kokonaisluvut |
+
+`String` ei ole primitiivi, vaikka sitä käytetään yhtä usein. Se on luokka.
+
+### Miten ne ovat muistissa?
+
+```java
+int ika = 17;
+String nimi = "Aino";
+```
+
+```
+ Muuttujat (pino)              Oliot (keko)
+┌─────────────────┐
+│ ika  │   17     │            ┌──────────────┐
+├─────────────────┤            │ String-olio  │
+│ nimi │  ●───────┼──────────► │   "Aino"     │
+└─────────────────┘            └──────────────┘
+```
+
+- **Primitiivimuuttujassa** on suoraan arvo `17`.
+- **Viittausmuuttujassa** on vain "osoite", joka osoittaa muualla muistissa olevaan olioon.
+
+Metodien paikalliset muuttujat ovat **pinossa** (stack), ja ne häviävät, kun metodi päättyy. Oliot ovat **keossa** (heap). Java poistaa ne automaattisesti (*roskienkeruu*, garbage collection), kun mikään viittaus ei enää osoita niihin.
+
+### Miten tämä näkyy koodia kirjoittaessa?
+
+**1. Vertailu: `==` vertaa sitä, mitä muuttujassa on**
+
+```java
+int a = 5, b = 5;
+a == b;                   // true – verrataan arvoja
+
+String s1 = new String("kissa");
+String s2 = new String("kissa");
+s1 == s2;                 // false – kaksi ERI oliota, eri osoitteet
+s1.equals(s2);            // true  – verrataan sisältöä ✅
+```
+
+**2. `null` ja NullPointerException**
+
+Viittausmuuttuja voi olla tyhjä (`null`), primitiivi ei voi.
+
+```java
+String nimi = null;
+nimi.length();            // 💥 NullPointerException – ei oliota, jolta kysyä
+
+int luku = null;          // ❌ ei käänny
+```
+
+**3. Listoihin ja sanakirjoihin käyvät vain oliot**
+
+```java
+ArrayList<int> luvut;      // ❌ ei käänny
+ArrayList<Integer> luvut;  // ✅ käytetään kääreluokkaa
+```
+
+Java muuntaa `int` ↔ `Integer` automaattisesti (*autoboxing* / *unboxing*), joten käytännössä voit kirjoittaa `luvut.add(5)` ja `int x = luvut.get(0)`.
+
+⚠️ **Sudenkuoppa:** `Integer`-olioita ei pidä verrata `==`-operaattorilla:
+
+```java
+Integer x = 127, y = 127;
+x == y;                    // true  (Java käyttää välillä -128…127 samoja olioita)
+Integer p = 1000, q = 1000;
+p == q;                    // false (eri oliot!)
+p.equals(q);               // true ✅
+```
+
+⚠️ **Sudenkuoppa:** Jos `Integer` on `null` ja se muunnetaan `int`-tyypiksi, ohjelma kaatuu:
+
+```java
+HashMap<String, Integer> ika = new HashMap<>();
+int x = ika.get("Matti");  // 💥 get palauttaa null → NullPointerException
+int y = ika.getOrDefault("Matti", 0);  // ✅
+```
+
+**4. Metodille välitetään aina kopio muuttujan sisällöstä**
+
+- Primitiivistä kopioituu **arvo**, joten metodi ei voi muuttaa kutsujan muuttujaa.
+- Oliosta kopioituu **viittaus**, joten metodi voi muuttaa *samaa oliota* (vrt. cheat sheetin § 10 viittauksista).
+
+```java
+static void kasvata(int luku) { luku++; }
+static void lisaa(ArrayList<Integer> lista) { lista.add(0); }
+
+int n = 5;
+kasvata(n);        // n on edelleen 5
+
+ArrayList<Integer> l = new ArrayList<>();
+lisaa(l);          // l sisältää nyt arvon 0
+```
+
+**5. Milloin käytetään?**
+
+✅ Käytä **primitiivejä** (`int`, `double`, `boolean`) aina, kun voit. Ne ovat nopeampia, vievät vähemmän muistia, eivätkä voi olla `null`.
+Käytä **kääreluokkia** (`Integer`, `Double`) vain silloin, kun on pakko: kokoelmissa kuten `ArrayList<Integer>` ja `HashMap<String, Integer>`, tai kun arvon täytyy voida olla "ei arvoa" (`null`).
+
+### 🐍 Miten Python toteuttaa tietotyypit
+
+Pythonissa primitiivejä ei ole: **kaikki on olioita**, myös `5` ja `True`. Siksi Pythonissa voi kirjoittaa `(5).bit_length()` ja laittaa minkä tahansa arvon listaan. Javan jako primitiiveihin ja olioihin on tehty tehokkuuden vuoksi.
 
 ---
 
