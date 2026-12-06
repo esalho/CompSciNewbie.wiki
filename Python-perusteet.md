@@ -253,6 +253,161 @@ System.out.print("Ei rivinvaihtoa");         // print = ei rivinvaihtoa
 System.out.printf("Hinta: %.2f €%n", 4.5);   // vastaa f-merkkijonon muotoilua
 ```
 
+### Syötteen käsittely turvallisesti
+
+**Kultainen sääntö:** älä koskaan luota käyttäjän syötteeseen. Käyttäjä voi kirjoittaa vahingossa tai tahallaan mitä tahansa: tyhjää, välilyöntejä, kirjaimia luvun paikalle, tuhat merkkiä tai erikoismerkkejä.
+
+Syötteen käsittelyssä on neljä vaihetta:
+
+| Vaihe | Kysymys | Esimerkki |
+|---|---|---|
+| 1. Normalisointi | Miten saan syötteen yhtenäiseen muotoon? | `"  KYLLÄ "` → `"kyllä"` |
+| 2. Validointi | Kelpaako syöte? | Onko ikä luku väliltä 0–120? |
+| 3. Siivous | Pitääkö jotain poistaa tai rajata? | Rivinvaihdot pois, pituus max 50 |
+| 4. Turvallinen käyttö | Miten syöte käytetään turvallisesti? | Ei `eval()`, SQL-parametrit |
+
+#### 1. Normalisointi – helpottaa vertailua
+
+```python
+vastaus = input("Jatketaanko? ")
+
+vastaus = vastaus.strip()       # poistaa välilyönnit ja rivinvaihdot alusta ja lopusta
+vastaus = vastaus.casefold()    # pienet kirjaimet (kuten lower(), mutta kattavampi)
+
+if vastaus in ("k", "kyllä", "joo"):
+    print("Jatketaan!")
+```
+
+Ilman normalisointia `"Kyllä"`, `"KYLLÄ"` ja `"kyllä "` olisivat kaikki eri merkkijonoja kuin `"kyllä"`.
+
+Ylimääräiset välilyönnit keskeltä saa pois yhdistämällä `split()` ja `join()`:
+
+```python
+def normalisoi(teksti: str) -> str:
+    # split() ilman parametria pilkkoo minkä tahansa tyhjän tilan kohdalta
+    # (välilyönnit, tabit, rivinvaihdot) ja jättää tyhjät pois.
+    return " ".join(teksti.split()).casefold()
+
+normalisoi("  Aino   KOSKINEN \t")   # "aino koskinen"
+```
+
+✅ **Hyvä tapa:** Normalisoi syöte **heti** sen lukemisen jälkeen, ennen kuin vertaat tai tallennat sitä.
+
+#### 2. Validointi – hyväksy vain se, minkä tiedät hyväksi
+
+Paras tapa on **sallittujen lista** (allowlist): määrittele, millainen syöte kelpaa, ja hylkää kaikki muu. Yritys luetella kaikki "vaaralliset" merkit epäonnistuu lähes aina, koska jokin unohtuu.
+
+**Luvut: `try`/`except` + arvoalueen tarkistus**
+
+```python
+def lue_kokonaisluku(kysymys: str, pienin: int, suurin: int) -> int:
+    while True:
+        syote = input(kysymys)
+        try:
+            luku = int(syote)           # int() sietää välilyönnit: int(" 42 ") == 42
+        except ValueError:
+            print("Syötä kokonaisluku.")
+            continue
+        if pienin <= luku <= suurin:
+            return luku
+        print(f"Luvun pitää olla välillä {pienin}–{suurin}.")
+
+ika = lue_kokonaisluku("Ikä: ", 0, 120)
+```
+
+⚠️ **Sudenkuoppa:** `isdigit()` ei ole luotettava tarkistus. `"-5".isdigit()` on `False`, vaikka `-5` on kelvollinen luku, ja `"²".isdigit()` on `True`, vaikka `int("²")` kaatuu. Käytä `try`/`except`-rakennetta.
+
+⚠️ **Sudenkuoppa:** `float()` hyväksyy myös `"nan"`, `"inf"` ja `"1e308"`. Tarkista arvoalue aina.
+
+**Teksti: pituus ja sallitut merkit**
+
+```python
+def kelpaa_kayttajanimeksi(nimi: str) -> bool:
+    if not 3 <= len(nimi) <= 20:
+        return False
+    for merkki in nimi:
+        if not (merkki.isalnum() or merkki == "_"):   # vain kirjaimet, numerot ja _
+            return False
+    return True
+```
+
+Saman voi tehdä säännöllisellä lausekkeella:
+
+```python
+import re
+
+def kelpaa_kayttajanimeksi(nimi: str) -> bool:
+    return re.fullmatch(r"[a-z0-9_]{3,20}", nimi) is not None
+```
+
+⚠️ **Sudenkuoppa:** Käytä `re.fullmatch`, älä `re.match`. `match` tarkistaa vain merkkijonon *alun*, joten `re.match(r"[a-z]+", "aino; rm -rf")` hyväksyisi syötteen.
+
+**Valinnat: vertaa sallittuihin vaihtoehtoihin**
+
+```python
+SALLITUT_KOMENNOT = {"lisaa", "poista", "listaa", "lopeta"}
+
+komento = input("Komento: ").strip().casefold()
+if komento not in SALLITUT_KOMENNOT:
+    print("Tuntematon komento.")
+```
+
+#### 3. Siivous – yksinkertainen sanitointi
+
+Joskus syötettä ei haluta hylätä vaan siistiä tallennettavaksi. Esimerkiksi kun tallennat tietoja `;`-eroteltuun tiedostoon, rivinvaihto tai puolipiste syötteessä rikkoisi tiedoston rakenteen:
+
+```python
+def siivoa(teksti: str, max_pituus: int = 50) -> str:
+    teksti = " ".join(teksti.split())     # rivinvaihdot ja tabit → välilyönti
+    teksti = teksti.replace(";", "")      # erotinmerkki pois
+    return teksti[:max_pituus]            # pituusraja
+
+siivoa("Aino;\nKoskinen" + "x" * 100)     # "AinoKoskinen" + x-merkkejä, yhteensä 50 merkkiä
+```
+
+⚠️ **Huom:** Siivous muuttaa käyttäjän syötettä hänen huomaamattaan. Usein on parempi **hylätä** syöte ja pyytää uusi ("Nimi ei saa sisältää ;-merkkiä"). Silloin käyttäjä tietää, mitä tapahtui. Siivoa vain, jos muutos on harmiton ja odotettu.
+
+#### 4. Turvallinen käyttö – syöte ei saa muuttua koodiksi
+
+Injektiohyökkäykset (SQL-injektio, XSS) perustuvat siihen, että käyttäjän syöte päätyy osaksi koodia tai komentoa. Perussäännöt:
+
+```python
+# ❌ ÄLÄ KOSKAAN: eval suorittaa syötteen Python-koodina
+luku = eval(input("Luku: "))     # käyttäjä voi kirjoittaa vaikka tiedostoja poistavaa koodia
+
+# ✅ Muunna oikeaan tyyppiin
+luku = int(input("Luku: "))
+```
+
+Kurkistus jatkoon (tietokannat):
+
+```python
+# ❌ Syöte suoraan SQL-lauseeseen → SQL-injektio
+kursori.execute(f"SELECT * FROM kayttajat WHERE nimi = '{nimi}'")
+
+# ✅ Parametri: tietokanta käsittelee syötteen aina pelkkänä datana
+kursori.execute("SELECT * FROM kayttajat WHERE nimi = ?", (nimi,))
+```
+
+Web-sivulle tulostettaessa erikoismerkit muutetaan vaarattomiksi:
+
+```python
+import html
+html.escape("<script>alert(1)</script>")   # '&lt;script&gt;alert(1)&lt;/script&gt;'
+```
+
+✅ **Muistisääntö:** *Normalisoi ja validoi heti kun syöte tulee sisään. Muunna turvalliseen muotoon vasta, kun se lähtee ulos* (tiedostoon, tietokantaan, web-sivulle). Oikea muunnos riippuu siitä, minne syöte on menossa.
+
+☕ **Java-silta:**
+
+```java
+String vastaus = lukija.nextLine().strip().toLowerCase();  // strip() ≈ Pythonin strip()
+vastaus.equalsIgnoreCase("kyllä");                         // vertailu kirjainkoosta välittämättä
+nimi.matches("[a-z0-9_]{3,20}");                           // ≈ re.fullmatch (koko merkkijono)
+```
+
+JDBC:ssä SQL-parametrit tehdään `PreparedStatement`-luokalla, ja periaate on sama: syötettä ei koskaan liitetä SQL-lauseeseen merkkijonona.
+
 ---
 
 ## 4. Laskutoimitukset
