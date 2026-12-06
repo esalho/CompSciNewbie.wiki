@@ -84,3 +84,107 @@ public final class Integer
 ✅ **Hyvä tapa:** Älä vaihda muuttujan tyyppiä kesken ohjelman (esim. `luku = "5"` ja myöhemmin `luku = 5`). Python sallii sen, mutta se tekee koodista sekavaa – ja Java ei salli sitä lainkaan.
 
 ---
+
+## 3. Syöte ja tulostus
+
+```python
+nimi = input("Mikä on nimesi? ")
+ika = int(input("Kuinka vanha olet? "))   # input palauttaa AINA merkkijonon
+
+print("Hei", nimi)                 # Hei Aino   (pilkku lisää välilyönnin)
+print("Hei " + nimi)               # Hei Aino   (+ yhdistää merkkijonot)
+print(f"Hei {nimi}, olet {ika}")   # f-merkkijono – suositeltavin tapa
+```
+
+**f-merkkijonon muotoilu:**
+
+```python
+hinta = 4.5
+print(f"Hinta: {hinta:.2f} €")   # Hinta: 4.50 €
+print(f"{'Nimi':<10}|")           # tasaus vasemmalle 10 merkin levyiseen tilaan
+```
+
+**Tulostus ilman rivinvaihtoa:**
+
+```python
+print("Odota", end="")
+print("...")        # Odota...
+```
+
+⚠️ **Sudenkuoppa:** `input()` palauttaa aina merkkijonon. `"5" + "5"` on `"55"`, ei `10`. Muunna luvuksi: `int(input())`.
+
+⚠️ **Sudenkuoppa:** `print("Ikä: " + ika)` kaatuu, jos `ika` on luku (`TypeError`). Käytä f-merkkijonoa tai `str(ika)`.
+
+☕ **Java-silta:**
+
+```java
+import java.util.Scanner;
+ 
+Scanner lukija = new Scanner(System.in);
+System.out.print("Mikä on nimesi? ");
+String nimi = lukija.nextLine();
+int ika = Integer.parseInt(lukija.nextLine());
+ 
+System.out.println("Hei " + nimi);           // println = rivinvaihto lopussa
+System.out.print("Ei rivinvaihtoa");         // print = ei rivinvaihtoa
+System.out.printf("Hinta: %.2f €%n", 4.5);   // vastaa f-merkkijonon muotoilua
+```
+
+---
+
+## 4. Laskutoimitukset
+
+| Operaattori | Merkitys | Esimerkki | Tulos |
+|---|---|---|---|
+| `+` `-` `*` | perusoperaatiot | `2 * 3` | `6` |
+| `/` | jakolasku | `7 / 2` | `3.5` |
+| `//` | kokonaislukujakolasku | `7 // 2` | `3` |
+| `%` | jakojäännös | `7 % 2` | `1` |
+| `**` | potenssi | `2 ** 3` | `8` |
+
+```python
+summa = 0
+summa += 5    # sama kuin summa = summa + 5
+summa -= 1
+summa *= 2
+```
+
+**Jakojäännös on hyödyllinen:** `luku % 2 == 0` → luku on parillinen.
+
+⚠️ **Sudenkuoppa:** Liukuluvut eivät ole tarkkoja: `0.1 + 0.2` on `0.30000000000000004`. Älä vertaa liukulukuja `==`-operaattorilla. Sama pätee Javassa.
+
+☕ **Java-silta – tärkeä ero jakolaskussa:**
+
+```java
+int a = 7 / 2;        // 3   ← kahden int-luvun jakolasku katkaisee AINA!
+double b = 7 / 2;     // 3.0 ← ei auta, jakolasku tehtiin jo int-lukuina
+double c = 7 / 2.0;   // 3.5 ← toinen luku desimaalina → oikea tulos
+int d = (int) 3.99;   // 3   (tyyppimuunnos eli "cast")
+```
+⚠️ **Sudenkuoppa: `^` EI ole potenssi!**
+
+```python
+3 ** 2   # 9  ← potenssi
+3 ^ 2    # 1  ← bittitason XOR, ei potenssi
+```
+
+Moni olettaa `^`-merkin tarkoittavan potenssia, koska Excelissä, laskimissa ja matematiikan merkinnöissä se tarkoittaa sitä. Pythonissa `^` on kuitenkin **XOR-operaattori**. Se vertaa lukujen bittejä yksi kerrallaan: tulokseen tulee 1 niissä kohdissa, joissa bitit ovat **erilaiset**.
+
+```
+3  = 0b11
+2  = 0b10
+     ----
+XOR  0b01  = 1
+```
+
+Virhe on salakavala, koska ohjelma ei kaadu. Se vain antaa väärän tuloksen.
+
+☕ **Java-silta:** Javassa `^` on myös XOR, ja potenssi lasketaan `Math.pow(3, 2)` (tulos on `double`-tyyppinen `9.0`).
+
+> Halusin selventää vielä potenssilaskuasian, sillä ei olisi ensimmäinen kerta, kun joku käyttää tottumuksesta `^`-merkkiä ilmaisemaan potenssilaskua. Tämä on hyvä muistutus sille, että kannattaa aina lukea dokumentaatiota tai oppaita kun opettelee uutta ohjelmointikieltä. 
+
+- Javassa ei ole `//`- eikä `**`-operaattoria. Potenssi: `Math.pow(2, 3)`.
+- Javassa on `luku++` ja `luku--`. Pythonissa niitä ei ole – käytä `luku += 1`.
+- Pythonin kokonaisluvut voivat olla mielivaltaisen suuria. Javan `int` "pyörähtää ympäri" noin 2,1 miljardin kohdalla (isommille luvuille `long`).
+
+---
