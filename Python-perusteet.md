@@ -311,3 +311,10 @@ Virhe on salakavala, koska ohjelma ei kaadu. Se vain antaa väärän tuloksen.
 - Pythonin kokonaisluvut voivat olla mielivaltaisen suuria. Javan `int` "pyörähtää ympäri" noin 2,1 miljardin kohdalla (isommille luvuille `long`).
 
 ---
+
+## Lisälukemistoa
+
+Aloittaessani oman ohjelmointitaipaleeni, hyödynsin aktiivisesti suomen- ja englanninkielistä kirjallisuutta. Listaan tähän valikoidusti ne kirjat, joista oli minulle hyötyä Ohjelmoinnin perusteet ja Olio-ohjelmoinnin perusteet -kurssien suorittamisessa. Joitakin painoksia näistä teoksista saattaa löytyä krjastoista ja suosittelen hyödyntämään niitä mahdollisimman paljon.
+
+- **Python Crash Course**, Eric Matthes
+- **Python 3 -ohjelmointi**, Jussi Kasurinen
