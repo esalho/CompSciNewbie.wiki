@@ -253,7 +253,7 @@ System.out.print("Ei rivinvaihtoa");         // print = ei rivinvaihtoa
 System.out.printf("Hinta: %.2f €%n", 4.5);   // vastaa f-merkkijonon muotoilua
 ```
 
-### Syötteen käsittely turvallisesti
+### 🥸 Syötteen käsittely turvallisesti
 
 **Kultainen sääntö:** älä koskaan luota käyttäjän syötteeseen. Käyttäjä voi kirjoittaa vahingossa tai tahallaan mitä tahansa: tyhjää, välilyöntejä, kirjaimia luvun paikalle, tuhat merkkiä tai erikoismerkkejä.
 
