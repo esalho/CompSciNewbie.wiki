@@ -79,6 +79,130 @@ String tyhja = null;         // Pythonin None ≈ Javan null
 
 🥸 Python sallii ääkköset muuttujien nimissä, mutta en suosittele käyttämään niitä. Voidaan olettaa, että suuremmissa ohjelmistotaloissa on kansainvälistä toimintaa jolloin on hyvä pitäytyä sellaisissa muuttujien nimissä, jonka kuka tahansa voi millä tahansa laitteella tarvittaessa kirjoittaa.
 
+### Tyyppimerkinnät (type hints)
+
+#### Pythonin tyypit ilman merkintöjä
+
+Pythonissa jokaisella **arvolla** on tyyppi, mutta **muuttujalla** ei ole. Muuttuja on nimilappu, jonka voi siirtää minkä tahansa tyyppiseen arvoon:
+
+```python
+x = 5          # x viittaa int-arvoon
+x = "kissa"    # nyt x viittaa str-arvoon – Python sallii tämän
+```
+
+Tätä kutsutaan **dynaamiseksi tyypitykseksi**: tyypit tarkistetaan vasta ohjelman ajon aikana, kun arvoja oikeasti käytetään.
+
+```python
+"5" + 5        # 💥 TypeError – virhe huomataan vasta tällä rivillä ajon aikana
+```
+
+#### Tyyppimerkinnät
+
+Tyyppimerkinnällä kerrot, minkä tyyppinen arvon on *tarkoitus* olla:
+
+```python
+ika: int = 17
+nimi: str = "Aino"
+pituus: float = 1.68
+
+#Tämä on käytännöllinen
+def keskiarvo(luvut: list[int]) -> float:
+    return sum(luvut) / len(luvut)
+```
+
+- `muuttuja: tyyppi` – muuttujan tyyppi
+- `parametri: tyyppi` – parametrin tyyppi
+- `-> tyyppi` – funktion paluuarvon tyyppi (`-> None`, jos funktio ei palauta mitään)
+
+#### ⚠️ Tärkein asia: Python EI tarkista merkintöjä
+
+```python
+ika: int = "kissa"     # ohjelma toimii ilman virhettä!
+
+def tuplaa(x: int) -> int:
+    return x * 2
+
+tuplaa("ab")           # palauttaa "abab" – ei virhettä
+```
+
+Python ohittaa merkinnät ajon aikana. Ne ovat pelkkää dokumentaatiota, **ellet käytä tarkistustyökalua**.
+
+#### Kuka merkintöjä sitten lukee?
+
+**1. Ihminen.** `def hae(id: int) -> str | None:` kertoo heti, mitä funktiolle annetaan ja mitä se palauttaa.
+
+**2. VS Code.** Kun editori tietää, että `nimi` on `str`, se ehdottaa merkkijonon metodeja (`.upper()`, `.strip()`…). Saat myös varoituksia, jos laitat VS Coden asetuksista Pylancen tyyppitarkistuksen päälle:
+`Settings → Python › Analysis: Type Checking Mode → basic`.
+Tämän jälkeen virheelliset tyypit alleviivataan punaisella, kuten Javassa.
+
+**3. Tarkistustyökalu**, esim. `mypy`, tarkistaa koko ohjelman ajamatta sitä:
+
+```
+pip install mypy
+mypy ohjelma.py
+```
+```
+ohjelma.py:1: error: Incompatible types in assignment
+              (expression has type "str", variable has type "int")
+```
+
+#### Yleisimmät merkinnät
+
+```python
+luvut: list[int] = [1, 2, 3]
+puhelin: dict[str, str] = {"Aino": "040123"}
+piste: tuple[int, int] = (3, 5)
+tunnisteet: set[str] = {"a", "b"}
+
+def etsi(nimi: str) -> str | None:   # palauttaa merkkijonon TAI None
+    ...
+
+def tulosta(viesti: str) -> None:    # ei paluuarvoa
+    print(viesti)
+```
+
+(`list[int]` vaatii Python 3.9:n ja `str | None` Python 3.10:n tai uudemman.)
+
+#### Mihin merkintöjä kannattaa laittaa?
+
+✅ **Funktioiden parametreihin ja paluuarvoihin** – niistä on eniten hyötyä.
+
+✅ **Tyhjiin kokoelmiin**, koska niiden tyyppiä ei voi päätellä: `nimet: list[str] = []`
+
+➖ **Tavallisiin muuttujiin yleensä ei tarvitse.** Rivillä `ika = 17` työkalut päättelevät tyypin itse, joten `ika: int = 17` on toistoa.
+
+#### Tyyppimerkintä ei korvaa syötteen tarkistusta
+
+```python
+def aseta_ika(ika: int) -> None:
+    ...
+
+aseta_ika(input("Ikä: "))   # input palauttaa str:n – Python ei estä tätä!
+```
+
+Merkintä ei muunna eikä tarkista mitään ajon aikana. Käyttäjän syöte pitää edelleen muuntaa (`int(...)`) ja tarkistaa itse (ks. *Syötteen käsittely turvallisesti*). Jos tyyppi on pakko tarkistaa ajon aikana, siihen on `isinstance(ika, int)`.
+
+#### ☕ Java-silta
+
+| | Python + tyyppimerkinnät | Java |
+|---|---|---|
+| Merkintä | `ika: int = 17` | `int ika = 17;` |
+| Pakollinen? | ei | kyllä |
+| Kuka tarkistaa? | editori / mypy, jos käytät | kääntäjä, aina |
+| Väärä tyyppi | ohjelma käynnistyy silti | ohjelma ei käänny |
+| Muuttujan tyypin vaihto | mahdollinen | mahdoton |
+
+Funktio näyttää lähes samalta:
+
+```python
+def keskiarvo(luvut: list[int]) -> float:
+```
+```java
+public static double keskiarvo(ArrayList<Integer> luvut) {
+```
+
+Tyyppimerkintöjen käyttö jo Pythonissa on hyvää harjoitusta Javaa varten: joudut miettimään, mitä funktio ottaa vastaan ja mitä se palauttaa.
+
 ### ☕🥸 Javan tietotyypit: primitiivit ja oliot
 
 Seuraava osio on puhtaasti syventävä ja tarkoitettu heille, jotka ovat kiinnostuneita oppimaan olio-ohjelmointia Javalla. Osion lukeminen ei ole siis välttämätöntä, mutta väittäisin, että on hyvä ymmärtää, että tietotyypeillä voi olla suuriakin eroja siinä miten ne ovat muistissa, miten niitä voidaan käsitellä sekä mitä erilaisia metodeja niihin voidaan kohdistaa.
