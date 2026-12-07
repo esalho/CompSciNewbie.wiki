@@ -601,6 +601,85 @@ Virhe on salakavala, koska ohjelma ei kaadu. Se vain antaa väärän tuloksen.
 
 ---
 
+## 5. Ehtolauseet ja vertailu
+
+```python
+pisteet = int(input("Pisteet: "))
+ 
+if pisteet >= 90:
+    print("Erinomainen")
+elif pisteet >= 50:
+    print("Hyväksytty")
+else:
+    print("Hylätty")
+```
+
+**Vertailuoperaattorit:** `==` `!=` `<` `>` `<=` `>=`
+
+⚠️ **Sudenkuoppa: liukulukujen vertailu `==`-operaattorilla**
+
+```python
+0.1 + 0.2 == 0.3       # False!
+print(0.1 + 0.2)       # 0.30000000000000004
+```
+
+Tietokone tallentaa liukuluvut binäärimuodossa, eikä esim. lukua 0.1 voi esittää binäärinä tarkasti (samaan tapaan kuin 1/3 = 0.333… ei mene tasan desimaalilukuna). Laskuissa syntyy pieniä pyöristysvirheitä.
+
+**Ratkaisu:** vertaa, ovatko luvut *riittävän lähellä* toisiaan:
+
+```python
+import math
+
+math.isclose(0.1 + 0.2, 0.3)          # True ✅
+math.isclose(x, 0.0, abs_tol=1e-9)    # nollaan verratessa tarvitaan abs_tol
+```
+
+✅ **Hyvä tapa:**
+- Älä vertaa liukulukuja `==`- tai `!=`-operaattorilla. Vertailut `<` ja `>` ovat yleensä riittäviä.
+- Käytä kokonaislukuja aina, kun se on mahdollista. **Rahasummat** kannattaa käsitellä sentteinä: `499` eikä `4.99`.
+- Pyöristä vasta tulostaessa: `f"{summa:.2f}"`.
+
+☕ **Java-silta:** Javan `double` toimii samoin: `0.1 + 0.2 == 0.3` on `false`. Vertailu tehdään erotuksella: `Math.abs(a - b) < 1e-9`.
+
+**Loogiset operaattorit:**
+
+```python
+tyoikainen = ika >= 18 and ika < 65           # molempien oltava tosia
+viikonloppu = paiva == "la" or paiva == "su"  # riittää, että toinen on tosi
+vierailija = not kirjautunut                  # kääntää totuusarvon
+tyoikainen = 18 <= ika < 65                   # Pythonissa vertailut voi ketjuttaa
+
+if tyoikainen and not viikonloppu:
+    print("Töihin!")
+```
+
+⚠️ **Sudenkuoppa:** `=` on sijoitus, `==` on vertailu.
+
+⚠️ **Sudenkuoppa:** `if paiva == "la" or "su":` on **aina tosi**, koska `"su"` yksinään tulkitaan todeksi. Kirjoita vertailu kokonaan molemmille: `paiva == "la" or paiva == "su"` (tai `paiva in ("la", "su")`).
+
+☕ **Java-silta:**
+
+| Python | Java |
+|---|---|
+| `elif` | `else if` |
+| `and` | `&&` |
+| `or` | `\|\|` |
+| `not` | `!` |
+| `True` / `False` | `true` / `false` |
+| `18 <= ika < 65` | `ika >= 18 && ika < 65` (ketjutus ei toimi) |
+
+```java
+if (pisteet >= 90) {
+    System.out.println("Erinomainen");
+} else if (pisteet >= 50) {
+    System.out.println("Hyväksytty");
+} else {
+    System.out.println("Hylätty");
+}
+```
+
+---
+
 ## Lisälukemistoa
 
 Aloittaessani oman ohjelmointitaipaleeni, hyödynsin aktiivisesti suomen- ja englanninkielistä kirjallisuutta. Listaan tähän valikoidusti ne kirjat, joista oli minulle hyötyä Ohjelmoinnin perusteet ja Olio-ohjelmoinnin perusteet -kurssien suorittamisessa. Joitakin painoksia näistä teoksista saattaa löytyä krjastoista ja suosittelen hyödyntämään niitä mahdollisimman paljon.
