@@ -77,6 +77,8 @@ String tyhja = null;         // Pythonin None ≈ Javan null
 
 ✅ **Hyvä tapa:** Älä vaihda muuttujan tyyppiä kesken ohjelman (esim. `luku = "5"` ja myöhemmin `luku = 5`). Python sallii sen, mutta se tekee koodista sekavaa – ja Java ei salli sitä lainkaan.
 
+🥸 Python sallii ääkköset muuttujien nimissä, mutta en suosittele käyttämään niitä. Voidaan olettaa, että suuremmissa ohjelmistotaloissa on kansainvälistä toimintaa jolloin on hyvä pitäytyä sellaisissa muuttujien nimissä, jonka kuka tahansa voi millä tahansa laitteella tarvittaessa kirjoittaa.
+
 ### ☕🥸 Javan tietotyypit: primitiivit ja oliot
 
 Seuraava osio on puhtaasti syventävä ja tarkoitettu heille, jotka ovat kiinnostuneita oppimaan olio-ohjelmointia Javalla. Osion lukeminen ei ole siis välttämätöntä, mutta väittäisin, että on hyvä ymmärtää, että tietotyypeillä voi olla suuriakin eroja siinä miten ne ovat muistissa, miten niitä voidaan käsitellä sekä mitä erilaisia metodeja niihin voidaan kohdistaa.
