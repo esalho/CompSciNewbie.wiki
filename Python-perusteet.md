@@ -641,6 +641,35 @@ math.isclose(x, 0.0, abs_tol=1e-9)    # nollaan verratessa tarvitaan abs_tol
 
 ☕ **Java-silta:** Javan `double` toimii samoin: `0.1 + 0.2 == 0.3` on `false`. Vertailu tehdään erotuksella: `Math.abs(a - b) < 1e-9`.
 
+💡 **Miksi laskin laskee `0.1 + 0.2` oikein, mutta Python ei?**
+
+Tietokone ja laskin tallentavat luvut eri tavalla:
+
+- **Tietokone** käyttää *binääriliukulukuja* (standardi **IEEE 754**). Ne ovat erittäin nopeita, koska prosessorissa on niitä varten oma laitteisto, mutta esim. lukua 0.1 ei voi esittää binäärinä tarkasti.
+- **Laskin** laskee yleensä *kymmenjärjestelmässä* (**BCD**, binary-coded decimal). Lisäksi se laskee sisäisesti useammalla numerolla kuin näyttää ja pyöristää tuloksen näyttöön, jolloin pienet virheet jäävät piiloon.
+- **Uudemmat laskimet** ja esim. Windowsin Laskin -sovellus voivat laskea **tarkasti murtoluvuilla** ja muuttaa tuloksen desimaaliluvuksi vasta lopuksi.
+
+Kyse on siis ohjelmiston valinnasta: nopeus vai ihmisen odottama tarkkuus. Pythonissakin voi laskea "laskimen tavalla" `decimal`- ja `fractions`-moduuleilla, mutta ne ovat hitaampia kuin `float`.
+
+<details>
+<summary>📚 Termejä, joilla voit lukea lisää</summary>
+
+| Suomeksi | Englanniksi | Mistä on kyse |
+|---|---|---|
+| liukuluku | floating-point number | Desimaaliluvun esitystapa tietokoneessa |
+| pyöristysvirhe | rounding error | Pieni virhe, joka syntyy, kun lukua ei voi esittää tarkasti |
+| kone-epsilon | machine epsilon | Pienin ero, jonka liukuluku pystyy erottamaan luvun 1 lähellä |
+| BCD-koodaus | binary-coded decimal (BCD) | Jokainen kymmenjärjestelmän numero tallennetaan omiin bitteihinsä |
+| desimaaliliukuluku | decimal floating point | Liukuluku kymmenjärjestelmässä (Pythonin `decimal`, Javan `BigDecimal`) |
+| mielivaltaisen tarkkuuden aritmetiikka | arbitrary-precision arithmetic | Laskentaa, jonka tarkkuus kasvaa tarpeen mukaan |
+| symbolinen laskenta | computer algebra system (CAS) | Laskin käsittelee lausekkeita kuten `√2` ja `1/3` tarkkoina |
+
+Hyviä aloituspaikkoja:
+- [The Floating-Point Guide](https://floating-point-gui.de/) – selkeä ja aloittelijaystävällinen
+- [Python-dokumentaatio: Floating-Point Arithmetic: Issues and Limitations](https://docs.python.org/3/tutorial/floatingpoint.html)
+
+</details>
+
 **Loogiset operaattorit:**
 
 ```python
