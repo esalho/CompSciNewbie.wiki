@@ -563,7 +563,7 @@ summa *= 2
 
 **Jakojäännös on hyödyllinen:** `luku % 2 == 0` → luku on parillinen.
 
-⚠️ **Sudenkuoppa:** Liukuluvut eivät ole tarkkoja: `0.1 + 0.2` on `0.30000000000000004`. Älä vertaa liukulukuja `==`-operaattorilla. Sama pätee Javassa.
+⚠️ **Sudenkuoppa:** Liukuluvut eivät ole tarkkoja: `0.1 + 0.2` on `0.30000000000000004`. Älä vertaa liukulukuja `==`-operaattorilla. Sama pätee Javassa. Asiasta on kerrottu enemmän luvussa 5: Ehtolauseet ja vertailu.
 
 ☕ **Java-silta – tärkeä ero jakolaskussa:**
 
