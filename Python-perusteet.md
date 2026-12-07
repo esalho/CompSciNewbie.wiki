@@ -108,7 +108,13 @@ Primitiivityyppejä on kahdeksan, ja jokaisella on vastaava **kääreluokka** (w
 | `char` | `Character` | yksi merkki: `'a'` (heittomerkit!) |
 | `byte`, `short` | `Byte`, `Short` | pienet kokonaisluvut |
 
-`String` ei ole primitiivi, vaikka sitä käytetään yhtä usein. Se on luokka.
+`String` ei ole primitiivi, vaikka sitä käytetään yhtä usein. Se on luokka. Javassa "kaikki ovat luokkia" ja esimerkiksi `String` extendaa `Object`-luokkaa. Tämä selkenee jos päätät opiskella enemmänkin ohjelmointia Javan kanssa. Tämä kuitenkin kertoo mitä metodeja `String`-luokkaan voi kohdistaa.
+
+```java
+public final class String
+extends Object
+implements Serializable, Comparable<String>, CharSequence, Constable, ConstantDesc
+```
 
 #### Miten ne ovat muistissa?
 
