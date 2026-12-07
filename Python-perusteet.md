@@ -263,6 +263,8 @@ System.out.printf("Hinta: %.2f €%n", 4.5);   // vastaa f-merkkijonon muotoilua
 
 ### 🥸 Syötteen käsittely turvallisesti
 
+Harjoitustehtävissä voit olettaa, että käyttäjä antaa ohjelmallesi ainoastaan oikeaa dataa. Tämän osion asiat ovat syventäviä, mutta kuten arvata saattaa, on hyvä tietää miten syötettä käsitellään turvallisesti (tai että aiheeseen liittyy muutamia termejä). Jos teet omia ohjelmakokeiluja, suosittelen pohtimaan erilaisia virhetilanteita ja pyrkiä siihen, ettei ohjelma kaadu kohdatessaan virheitä vaan osaa käsitellä ne. Käyttäjältä saatu syöte on mielestäni helpoin tapa aloittaa tämänkaltainen ajattelu.
+
 **Kultainen sääntö:** älä koskaan luota käyttäjän syötteeseen. Käyttäjä voi kirjoittaa vahingossa tai tahallaan mitä tahansa: tyhjää, välilyöntejä, kirjaimia luvun paikalle, tuhat merkkiä tai erikoismerkkejä.
 
 Syötteen käsittelyssä on neljä vaihetta:
