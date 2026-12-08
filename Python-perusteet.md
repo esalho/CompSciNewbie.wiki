@@ -476,7 +476,7 @@ def kelpaa_kayttajanimeksi(nimi: str) -> bool:
     return re.fullmatch(r"[a-z0-9_]{3,20}", nimi) is not None
 ```
 
-**Säännölliset lausekkeet** eli **regular expression** on hyvä opetella, vaikka sitä ei hyödyntäisi ohjelmoinnissa kovinkaan usein. Sitä käytetään esimerkiksi Linuxin komentorivillä ja se on hyvin tehokas työkalu, mutta vaatinee paljon opettelua. Asiasta voi [lukea lisää Wikipediasta](https://en.wikipedia.org/wiki/Regular_expression).
+**Säännölliset lausekkeet** eli **regular expression** on hyvä opetella, vaikka sitä ei hyödyntäisi ohjelmoinnissa kovinkaan usein. Sitä käytetään esimerkiksi Linuxin komentorivillä ja se on hyvin tehokas työkalu, mutta vaatinee paljon opettelua. Kannattaa lukea: [Regular expression Wikipediassa](https://en.wikipedia.org/wiki/Regular_expression).
 
 ⚠️ **Sudenkuoppa:** Käytä `re.fullmatch`, älä `re.match`. `match` tarkistaa vain merkkijonon *alun*, joten `re.match(r"[a-z]+", "aino; rm -rf")` hyväksyisi syötteen.
 
