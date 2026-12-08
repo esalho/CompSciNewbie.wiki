@@ -715,6 +715,134 @@ if (pisteet >= 90) {
 
 ---
 
+## 6. Silmukat
+
+### while – toista niin kauan kuin ehto on tosi
+
+```python
+luku = 1
+while luku <= 5:
+    print(luku)
+    luku += 1      # ⚠️ ilman tätä silmukka ei pääty koskaan
+```
+
+### while True + break – tyypillinen syötteen lukeminen
+
+```python
+while True:
+    komento = input("Komento: ")
+    if komento == "lopeta":
+        break          # poistuu silmukasta
+    if komento == "":
+        continue       # hyppää seuraavaan kierrokseen
+    print(f"Suoritetaan {komento}")
+```
+
+### for – käy läpi jokainen alkio
+
+```python
+for kirjain in "kissa":
+    print(kirjain)
+
+for nimi in ["Aino", "Eero", "Lumi"]:
+    print(nimi)
+```
+
+### range – lukujono
+
+```python
+range(5)            # 0, 1, 2, 3, 4       (loppu EI kuulu mukaan)
+range(1, 6)         # 1, 2, 3, 4, 5
+range(0, 10, 2)     # 0, 2, 4, 6, 8
+range(5, 0, -1)     # 5, 4, 3, 2, 1
+```
+
+```python
+for i in range(1, 6):
+    print(i)
+```
+
+**Indeksi ja arvo samaan aikaan:**
+
+```python
+for i, nimi in enumerate(["Aino", "Eero"]):
+    print(i, nimi)     # 0 Aino, 1 Eero
+```
+
+✅ **Hyvä tapa:** Käytä `for`-silmukkaa, kun läpikäytävä joukko on tiedossa (lista, merkkijono, lukuväli). Käytä `while`-silmukkaa, kun et tiedä etukäteen, montako kierrosta tarvitaan (esim. "kysy kunnes käyttäjä kirjoittaa lopeta").
+
+☕ **Java-silta:** Javassa on kaksi for-silmukkaa. Molemmat kannattaa tunnistaa:
+
+```java
+// "Perinteinen" for ≈ for i in range(1, 6)
+for (int i = 1; i < 6; i++) {
+    System.out.println(i);
+}
+
+// for-each ≈ for nimi in nimet
+for (String nimi : nimet) {
+    System.out.println(nimi);
+}
+
+// while toimii lähes samoin kuin Pythonissa
+while (luku <= 5) {
+    luku++;
+}
+```
+
+---
+
+## 7. Merkkijonot
+
+```python
+s = "Ohjelmointi"
+
+len(s)          # 11   – pituus
+s[0]            # "O"  – ensimmäinen merkki (indeksointi alkaa nollasta!)
+s[-1]           # "i"  – viimeinen merkki
+s[0:4]          # "Ohje" – osajono (loppuindeksi ei mukana)
+s[:4]           # "Ohje"
+s[4:]           # "lmointi"
+s[::-1]         # "itniomlejhO" – takaperin
+```
+
+**Hyödyllisiä metodeja:**
+
+```python
+s.upper()                  # "OHJELMOINTI"
+s.lower()                  # "ohjelmointi"
+s.find("lmo")              # 4   (-1 jos ei löydy)
+"lmo" in s                 # True
+s.replace("Ohjelmointi", "Koodaus")
+"  tekstiä  ".strip()      # "tekstiä"   – poistaa välilyönnit alusta ja lopusta
+"a,b,c".split(",")         # ["a", "b", "c"]
+"-".join(["a", "b", "c"])  # "a-b-c"
+s.startswith("Oh")         # True
+"123".isdigit()            # True
+"ab" * 3                   # "ababab"
+```
+
+⚠️ **Sudenkuoppa:** Merkkijonot ovat **muuttumattomia**. `s.upper()` ei muuta `s`:ää vaan palauttaa uuden merkkijonon. Kirjoita `s = s.upper()`, jos haluat tallentaa muutoksen.
+
+☕ **Java-silta:** Javan `String` on myös muuttumaton. Merkkijonojen **vertailu** toimii kuitenkin eri tavalla:
+
+```java
+String s = "Ohjelmointi";
+s.length();              // len(s)
+s.charAt(0);             // s[0]  → tyyppi on char, ei String
+s.substring(0, 4);       // s[0:4]
+s.toUpperCase();         // s.upper()
+s.contains("lmo");       // "lmo" in s
+s.split(",");            // palauttaa taulukon (String[])
+
+// ⚠️ TÄRKEIN JAVA-ERO:
+if (s.equals("Ohjelmointi")) { }  // ✅ oikein: vertaa sisältöä
+if (s == "Ohjelmointi") { }       // ❌ vertaa sitä, onko kyseessä SAMA olio muistissa
+                                  //    – voi toimia sattumalta, mutta ei luotettavasti
+```
+
+---
+
 ## Lisälukemistoa
 
 Aloittaessani oman ohjelmointitaipaleeni, hyödynsin aktiivisesti suomen- ja englanninkielistä kirjallisuutta. Listaan tähän valikoidusti ne kirjat, joista oli minulle hyötyä Ohjelmoinnin perusteet ja Olio-ohjelmoinnin perusteet -kurssien suorittamisessa. Joitakin painoksia näistä teoksista saattaa löytyä krjastoista ja suosittelen hyödyntämään niitä mahdollisimman paljon.
