@@ -1044,6 +1044,8 @@ taulukko.length;                // huom. ei sulkeita
 
 Kaikki alkiot ovat Javassa samaa tyyppiä. Pythonissa `[1, "kissa", True]` on sallittu, mutta ✅ **hyvä tapa** on pitää listan alkiot samantyyppisinä Pythonissakin.
 
+Tietorakenteista ja algoritmeista voisi tehdä oman materiaalin, jossa selitetään miten listat, sanakirjat ym. toimivat ja millaisia operaatioita niihin voidaan kohdistaa sekä kuinka tehokkaita nämä operaatiot ovat. Näin alkutaipaleella on hyvä pitäytyä itselle selkeissä ja helpoissa tietorakenteissa (ja niiden omissa operaatioissa, järjestäminen ym.) ja tutustua yksityiskohtiin myöhemmin, kun ohjelmointi alkaa sujua.
+
 ---
 
 ## 10. Viittaukset – miksi lista muuttui?
