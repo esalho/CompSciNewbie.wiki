@@ -1046,6 +1046,40 @@ Kaikki alkiot ovat Javassa samaa tyyppiä. Pythonissa `[1, "kissa", True]` on sa
 
 ---
 
+## 10. Viittaukset – miksi lista muuttui?
+
+Tämä on yksi tärkeimmistä asioista ymmärtää – ja **toimii samoin Javassa**.
+
+```python
+a = [1, 2, 3]
+b = a            # b EI ole kopio – a ja b viittaavat SAMAAN listaan
+b.append(4)
+print(a)         # [1, 2, 3, 4]  ← myös a muuttui!
+
+c = a[:]         # tämä on kopio (myös: a.copy() tai list(a))
+c.append(5)
+print(a)         # [1, 2, 3, 4]  ← a ei muuttunut
+```
+
+**Funktio voi muuttaa sille annettua listaa:**
+
+```python
+def lisaa_nolla(lista):
+    lista.append(0)      # muuttaa alkuperäistä listaa
+
+luvut = [1, 2]
+lisaa_nolla(luvut)
+print(luvut)             # [1, 2, 0]
+```
+
+Muuttumattomat arvot (`int`, `float`, `str`, `bool`, tuple) eivät voi muuttua tällä tavalla – niistä tehdään aina uusi arvo.
+
+**Muistisääntö:** muuttuja on **nimilappu**, joka on kiinnitetty arvoon. `b = a` kiinnittää toisen nimilapun samaan listaan; se ei tee uutta listaa.
+
+☕ **Java-silta:** Javassa *kaikki oliot* (`ArrayList`, `String`, omat luokat…) toimivat viittausten kautta täsmälleen näin. Kun ymmärrät tämän Pythonissa, ymmärrät sen myös Javassa – ja olio-ohjelmoinnissa se on keskeistä. Javan alkeistyypit (`int`, `double`, `boolean`, `char`) taas kopioituvat aina.
+
+---
+
 ## Lisälukemistoa
 
 Aloittaessani oman ohjelmointitaipaleeni, hyödynsin aktiivisesti suomen- ja englanninkielistä kirjallisuutta. Listaan tähän valikoidusti ne kirjat, joista oli minulle hyötyä Ohjelmoinnin perusteet ja Olio-ohjelmoinnin perusteet -kurssien suorittamisessa. Joitakin painoksia näistä teoksista saattaa löytyä krjastoista ja suosittelen hyödyntämään niitä mahdollisimman paljon.
