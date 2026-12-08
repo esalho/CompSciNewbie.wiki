@@ -641,7 +641,8 @@ math.isclose(x, 0.0, abs_tol=1e-9)    # nollaan verratessa tarvitaan abs_tol
 
 ☕ **Java-silta:** Javan `double` toimii samoin: `0.1 + 0.2 == 0.3` on `false`. Vertailu tehdään erotuksella: `Math.abs(a - b) < 1e-9`.
 
-💡 **Miksi laskin laskee `0.1 + 0.2` oikein, mutta Python ei?**
+<details>
+<summary>💡 Miksi laskin laskee `0.1 + 0.2` oikein, mutta Python ei?</summary>
 
 Tietokone ja laskin tallentavat luvut eri tavalla:
 
@@ -650,6 +651,7 @@ Tietokone ja laskin tallentavat luvut eri tavalla:
 - **Uudemmat laskimet** ja esim. Windowsin Laskin -sovellus voivat laskea **tarkasti murtoluvuilla** ja muuttaa tuloksen desimaaliluvuksi vasta lopuksi.
 
 Kyse on siis ohjelmiston valinnasta: nopeus vai ihmisen odottama tarkkuus. Pythonissakin voi laskea "laskimen tavalla" `decimal`- ja `fractions`-moduuleilla, mutta ne ovat hitaampia kuin `float`.
+</details>
 
 <details>
 <summary>📚 Termejä, joilla voit lukea lisää</summary>
