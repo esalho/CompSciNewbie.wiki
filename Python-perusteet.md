@@ -967,6 +967,85 @@ Pythonissa sama asia tehdään **oletusarvoisilla parametreilla**: `def tervehdi
 
 ---
 
+## 9. Listat
+
+```python
+luvut = [3, 1, 4, 1, 5]
+tyhja = []
+
+luvut[0]              # 3       – ensimmäinen alkio
+luvut[-1]             # 5       – viimeinen alkio
+luvut[1:3]            # [1, 4]  – osalista
+len(luvut)            # 5
+
+luvut.append(9)       # lisää loppuun
+luvut.insert(0, 7)    # lisää kohtaan 0
+luvut.remove(1)       # poistaa ENSIMMÄISEN arvon 1
+luvut.pop()           # poistaa ja palauttaa viimeisen
+del luvut[0]          # poistaa kohdasta 0
+4 in luvut            # True
+luvut.index(4)        # indeksi, jossa arvo 4 on
+luvut.count(1)        # montako kertaa arvo 1 esiintyy
+
+sum(luvut)  max(luvut)  min(luvut)
+```
+
+**Järjestäminen:**
+
+```python
+luvut.sort()                 # järjestää listan paikallaan, palauttaa None
+uusi = sorted(luvut)         # palauttaa UUDEN järjestetyn listan
+sorted(luvut, reverse=True)  # suurimmasta pienimpään
+```
+
+⚠️ **Sudenkuoppa:** `luvut = luvut.sort()` → `luvut` on nyt `None`! `sort()` muuttaa listaa paikallaan eikä palauta mitään. Käytä joko `luvut.sort()` tai `luvut = sorted(luvut)`.
+
+⚠️ **Sudenkuoppa:** `IndexError: list index out of range` – yritit hakea indeksiä, jota ei ole. Viimeinen indeksi on `len(lista) - 1`.
+
+⚠️ **Sudenkuoppa:** Älä poista alkioita listasta samalla kun käyt sitä läpi `for`-silmukalla – alkioita jää käsittelemättä. Käy läpi kopio (`for x in lista[:]:`) tai rakenna uusi lista.
+
+**Listan läpikäynti ja suodatus:**
+
+```python
+parilliset = []
+for luku in luvut:
+    if luku % 2 == 0:
+        parilliset.append(luku)
+```
+
+**Sisäkkäiset listat (matriisi):**
+
+```python
+matriisi = [[1, 2, 3],
+            [4, 5, 6]]
+matriisi[1][2]    # 6  (rivi 1, sarake 2)
+
+for rivi in matriisi:
+    for alkio in rivi:
+        print(alkio)
+```
+
+☕ **Java-silta:** Pythonin listaa vastaa Javassa **`ArrayList`**. Javassa on lisäksi kiinteän kokoinen **taulukko** (array).
+
+```java
+import java.util.ArrayList;
+
+ArrayList<Integer> luvut = new ArrayList<>();   // <Integer> = alkioiden tyyppi
+luvut.add(3);              // append
+luvut.get(0);              // luvut[0]
+luvut.set(0, 10);          // luvut[0] = 10
+luvut.size();              // len(luvut)
+luvut.contains(4);         // 4 in luvut
+luvut.remove(0);           // ⚠️ int-argumentilla poistaa INDEKSIN, ei arvoa!
+ 
+int[] taulukko = {3, 1, 4};     // taulukko: koko ei voi muuttua
+taulukko.length;                // huom. ei sulkeita
+```
+
+Kaikki alkiot ovat Javassa samaa tyyppiä. Pythonissa `[1, "kissa", True]` on sallittu, mutta ✅ **hyvä tapa** on pitää listan alkiot samantyyppisinä Pythonissakin.
+
+---
+
 ## Lisälukemistoa
 
 Aloittaessani oman ohjelmointitaipaleeni, hyödynsin aktiivisesti suomen- ja englanninkielistä kirjallisuutta. Listaan tähän valikoidusti ne kirjat, joista oli minulle hyötyä Ohjelmoinnin perusteet ja Olio-ohjelmoinnin perusteet -kurssien suorittamisessa. Joitakin painoksia näistä teoksista saattaa löytyä krjastoista ja suosittelen hyödyntämään niitä mahdollisimman paljon.
