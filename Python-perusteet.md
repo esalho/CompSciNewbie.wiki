@@ -79,6 +79,8 @@ String tyhja = null;         // Pythonin None ≈ Javan null
 
 🥸 Python sallii ääkköset muuttujien nimissä, mutta en suosittele käyttämään niitä. Voidaan olettaa, että suuremmissa ohjelmistotaloissa on kansainvälistä toimintaa jolloin on hyvä pitäytyä sellaisissa muuttujien nimissä, jonka kuka tahansa voi millä tahansa laitteella tarvittaessa kirjoittaa.
 
+🥸 Python myös sallii mielivaltaisen pituisia muuttujan nimiä, mutta taas suosittelen pitäytymään **mahdollisimman lyhyissä ja kuvaavissa** nimissä. Rajoittava tekijä lienee tietokoneen muisti ja voisin kuvitella, että Visual Studio Code ja kumppanit valittavat jos muuttujan nimi on liian pitkä. Eli ei kannata lähteä testaamaan rajoja, sillä ne ovat ihmiselle vaikeasti saavutettavissa ja haaskaisit vain omaa aikaasi. Sovittu pituusraja on ilmeisesti 79 merkkiä ja esimerkiksi C:n standardi takaa, että vain 63 ensimmäistä merkkiä huomioidaan. Eli nämä kannattaa aina tarkistaa kun opettelee uutta ohjelmointikieltä.
+
 ### Tyyppimerkinnät (type hints)
 
 #### Pythonin tyypit ilman merkintöjä
