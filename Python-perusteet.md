@@ -843,6 +843,130 @@ if (s == "Ohjelmointi") { }       // ❌ vertaa sitä, onko kyseessä SAMA olio 
 
 ---
 
+## 8. Funktiot
+
+```python
+def tervehdi(nimi):              # nimi on parametri
+    print(f"Hei {nimi}!")
+
+tervehdi("Aino")                 # "Aino" on argumentti
+
+def summa(a, b):
+    return a + b                 # return palauttaa arvon kutsujalle
+
+tulos = summa(3, 4)              # tulos = 7
+```
+
+**Oletusarvoinen parametri:**
+
+```python
+def tervehdi(nimi, tervehdys="Hei"):
+    print(f"{tervehdys} {nimi}!")
+
+tervehdi("Eero")                 # Hei Eero!
+tervehdi("Eero", "Moikka")       # Moikka Eero!
+```
+
+**Tyyppivihjeet (type hints)** – vapaaehtoisia, mutta erittäin hyödyllisiä:
+
+```python
+def keskiarvo(luvut: list[int]) -> float:
+    return sum(luvut) / len(luvut)
+```
+
+**`print` vs. `return`** – tärkein ero ymmärtää:
+
+```python
+def tuplaa_print(x):
+    print(x * 2)     # näyttää arvon ruudulla, palauttaa None
+
+def tuplaa_return(x):
+    return x * 2     # antaa arvon takaisin kutsujalle
+
+a = tuplaa_print(5)    # tulostaa 10, mutta a on None
+b = tuplaa_return(5)   # ei tulosta mitään, b on 10
+```
+
+⚠️ **Sudenkuoppa:** Funktio, jossa ei ole `return`-lausetta, palauttaa `None`. Jos tuloksesi on yllättäen `None`, tarkista, unohtuiko `return`.
+
+⚠️ **Sudenkuoppa:** `return` lopettaa funktion suorituksen heti. Sen jälkeen olevaa koodia ei suoriteta.
+
+✅ **Hyvä tapa:** Yksi funktio = yksi tehtävä. Funktio, joka *laskee*, palauttaa tuloksen `return`-lauseella; *tulostaminen* tehdään erikseen. Näin funktiota voi käyttää uudelleen ja testata (MOOCin testit tekevät juuri näin).
+
+✅ **Hyvä tapa:** Funktio saa tietonsa parametreista eikä globaaleista muuttujista.
+
+☕ **Java-silta:** Javassa funktioita kutsutaan **metodeiksi**, ja niiden kaikki tyypit on pakko kirjoittaa – aivan kuten Pythonin tyyppivihjeissä. Tottumalla tyyppivihjeisiin jo nyt Javan metodit näyttävät tutuilta:
+
+```java
+//  näkyvyys   paluutyyppi  nimi     parametrit
+public static double    keskiarvo(int[] luvut) {
+    int summa = 0;
+    for (int luku : luvut) {
+        summa += luku;
+    }
+    return (double) summa / luvut.length;
+}
+
+public static void tervehdi(String nimi) {   // void = ei paluuarvoa (≈ None)
+    System.out.println("Hei " + nimi + "!");
+}
+```
+
+Javassa ei ole oletusarvoisia parametreja; sama saavutetaan kirjoittamalla useampi samanniminen metodi eri parametreilla (*kuormittaminen*, overloading).
+
+<details>
+<summary>☕🥸 Java-silta: kuormittaminen (overloading)</summary>
+
+Javassa samannimisiä metodeja voi olla useita, kunhan niiden **parametrit eroavat**. Tällä korvataan Pythonin oletusarvoiset parametrit:
+
+```java
+static void tervehdi(String nimi) {
+    tervehdi(nimi, "Hei");            // kutsuu alempaa versiota
+}
+
+static void tervehdi(String nimi, String tervehdys) {
+    System.out.println(tervehdys + " " + nimi + "!");
+}
+
+tervehdi("Eero");                     // Hei Eero!
+tervehdi("Eero", "Moikka");           // Moikka Eero!
+```
+
+**Kääntäjä valitsee metodin jo käännösvaiheessa** parametrien määrän ja *muuttujien tyyppien* perusteella:
+
+```java
+static void tulosta(Object o) { System.out.println("Object"); }
+static void tulosta(String s) { System.out.println("String"); }
+
+Object o = "kissa";
+tulosta(o);      // "Object" – kääntäjä näkee vain muuttujan tyypin Object
+```
+
+Älä sekoita tätä **korvaamiseen** (overriding), josta lisää olio-ohjelmoinnissa:
+
+| | Kuormittaminen (overloading) | Korvaaminen (overriding) |
+|---|---|---|
+| Mitä | Sama nimi, eri parametrit | Aliluokka kirjoittaa yliluokan metodin uudelleen |
+| Milloin valitaan | **käännösvaiheessa** | **ajon aikana** |
+| Mihin perustuu | muuttujan tyyppi | olion todellinen tyyppi |
+
+🐍 **Python-silta:** Pythonissa **ei ole kuormittamista**. Jos määrittelet kaksi samannimistä funktiota, jälkimmäinen korvaa edellisen:
+
+```python
+def tervehdi(nimi):
+    print(f"Hei {nimi}")
+
+def tervehdi(nimi, tervehdys):    # tämä korvaa yllä olevan!
+    print(f"{tervehdys} {nimi}")
+
+tervehdi("Eero")                  # 💥 TypeError: missing 1 required positional argument
+```
+
+Pythonissa sama asia tehdään **oletusarvoisilla parametreilla**: `def tervehdi(nimi, tervehdys="Hei"):`
+</details>
+
+---
+
 ## Lisälukemistoa
 
 Aloittaessani oman ohjelmointitaipaleeni, hyödynsin aktiivisesti suomen- ja englanninkielistä kirjallisuutta. Listaan tähän valikoidusti ne kirjat, joista oli minulle hyötyä Ohjelmoinnin perusteet ja Olio-ohjelmoinnin perusteet -kurssien suorittamisessa. Joitakin painoksia näistä teoksista saattaa löytyä krjastoista ja suosittelen hyödyntämään niitä mahdollisimman paljon.
