@@ -12,4 +12,4 @@
 
 ## Artikkeleita
 
-- [The Free Lunch Is Over: A Fundamental Turn Toward Concurrency in Software](https://www.cs.utexas.edu/~lin/cs380p/Free_Lunch.pdf)
+- PDF: [The Free Lunch Is Over: A Fundamental Turn Toward Concurrency in Software](https://www.cs.utexas.edu/~lin/cs380p/Free_Lunch.pdf)
